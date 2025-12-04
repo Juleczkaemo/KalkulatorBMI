@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp13.MainPage"
+             xmlns:local="clr-namespace:MauiApp13">
+
+    <ContentPage.BindingContext>
+        <local:BmiCalculatorViewModel/>
+    </ContentPage.BindingContext>
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+
+            <Label Text="Wzrost (m)"/>
+            <Slider Minimum="1.0" Maximum="2.5" Value="{Binding Height}"/>
+            <Label Text="{Binding Height, StringFormat='Wzrost: {0:F2} m'}"/>
+
+            <Label Text="Waga (kg)"/>
+            <Slider Minimum="30.0" Maximum="200.0" Value="{Binding Weight}"/>
+            <Label Text="{Binding Weight, StringFormat='Waga: {0:F0} kg'}"/>
+
+            <Label Text="{Binding BMI, StringFormat='BMI: {0:F1}'}"/>
+            <Label Text="{Binding Category}"/>
+            
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
